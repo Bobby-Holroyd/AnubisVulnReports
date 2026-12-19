@@ -24,7 +24,6 @@ from .ingestion import (
 )
 from .inventory import import_inventory_csv
 from .kev import KevError, load_kev_snapshot, sync_kev_from_url
-from .models import User
 from .patch import MsrcPatchProvider, PatchProviderError, load_patch_snapshot, sync_patches
 from .security import generate_password, hash_password
 from .seed import seed_demo

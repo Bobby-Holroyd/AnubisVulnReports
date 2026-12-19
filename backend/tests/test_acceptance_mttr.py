@@ -12,7 +12,6 @@ from app.metrics import (
     FindingFilters,
     acceptance_seconds,
     active_acceptance,
-    compute_summary,
     episode_open_seconds,
     mttr_stats,
     query_findings,
@@ -21,7 +20,7 @@ from app.metrics import (
 from app.models import Finding, RiskAcceptance, User, Vulnerability
 from app.utils import utcnow
 
-from .conftest import admin_headers, csrf_headers, login
+from .conftest import admin_headers, login
 
 
 def _find_by_host_cve(session, hostname: str, cve: str):

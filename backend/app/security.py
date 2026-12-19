@@ -9,7 +9,6 @@ from datetime import datetime, timedelta
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatchError
 
-from .utils import utcnow
 
 _hasher = PasswordHasher()  # Argon2id with library defaults (time=3, memory=64 MiB)
 

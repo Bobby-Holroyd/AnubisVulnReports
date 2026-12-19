@@ -8,10 +8,9 @@ import math
 import pytest
 from sqlalchemy import func, select
 
-from app.models import Asset, AuditLog, Finding, Tag, User, Vulnerability
-from app.utils import utcnow
+from app.models import Asset, AuditLog, Finding, Tag, User
 
-from .conftest import admin_headers, csrf_headers, login
+from .conftest import csrf_headers, login
 
 
 def _login_ok(client, username, passwords):

@@ -22,7 +22,7 @@ sys.path.insert(0, str(REPO_ROOT / "backend"))
 
 from app.config import get_settings  # noqa: E402
 from app.inventory import poc_inventory_rows  # noqa: E402
-from app.patch import PatchLookupResult, load_patch_snapshot  # noqa: E402
+from app.patch import PatchLookupResult  # noqa: E402
 from app.utils import iso_utc  # noqa: E402
 
 SCAN_DATES = (

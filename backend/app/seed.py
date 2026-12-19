@@ -16,11 +16,9 @@ from .ingestion import MODE_EXISTING_DATA, run_existing_data_ingestion
 from .inventory import ensure_standard_tags, import_inventory_csv, write_inventory_csv
 from .kev import KevError, load_kev_snapshot
 from .models import (
-    STATUS_OPEN,
     STATUS_RESOLVED,
     Asset,
     Finding,
-    IngestionRun,
     RiskAcceptance,
     Scan,
     Tag,
@@ -31,7 +29,6 @@ from .patch import PatchProviderError, load_patch_snapshot
 from .security import generate_password, hash_password
 from .threat_intel import WatchlistError, sync_watchlist
 from .utils import utcnow
-from .vpr import vpr_band
 
 # (username, display name, role, active, tag slugs)
 SEED_USERS: tuple[tuple[str, str, str, bool, tuple[str, ...]], ...] = (

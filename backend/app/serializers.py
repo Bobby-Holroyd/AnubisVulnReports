@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from .metrics import active_acceptance, asset_department, asset_environment, tag_names
+from .metrics import active_acceptance, asset_department, asset_environment
 from .models import (
     Asset,
     AuditLog,

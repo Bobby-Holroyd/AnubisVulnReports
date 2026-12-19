@@ -9,7 +9,6 @@ from ..audit import write_audit
 from ..deps import AuthContext, get_db, get_settings, require_admin, require_admin_csrf
 from ..config import Settings
 from ..ingestion import (
-    MODE_EXISTING_DATA,
     MODE_NESSUS_API,
     retry_ingestion_run,
     run_existing_data_ingestion,

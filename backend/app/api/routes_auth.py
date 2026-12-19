@@ -4,7 +4,6 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from sqlalchemy.orm import Session
 
-from ..audit import write_audit
 from ..auth import login, logout
 from ..config import Settings
 from ..deps import AuthContext, get_db, get_settings, require_auth, require_csrf

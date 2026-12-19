@@ -11,7 +11,6 @@ from .config import Settings
 from .models import AppSession, User
 from .security import (
     constant_time_equals,
-    generate_password,  # re-export convenience for CLI/tests
     hash_password,
     hash_token,
     new_token,

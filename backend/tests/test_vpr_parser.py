@@ -1,7 +1,6 @@
 """VPR banding, CVSS extraction and defensive Nessus XML parsing tests."""
 from __future__ import annotations
 
-import math
 from datetime import date
 
 import pytest

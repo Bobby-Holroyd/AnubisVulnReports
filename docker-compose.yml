@@ -1,0 +1,55 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-anubis}
+      POSTGRES_USER: ${POSTGRES_USER:-anubis}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-local-db-password}
+    volumes:
+      - anubis_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-anubis} -d ${POSTGRES_DB:-anubis}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+
+  app:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ANUBIS_ENVIRONMENT: production
+      ANUBIS_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-anubis}:${POSTGRES_PASSWORD:-change-me-local-db-password}@db:5432/${POSTGRES_DB:-anubis}
+      ANUBIS_SECRET_KEY: ${ANUBIS_SECRET_KEY:-change-me-generate-a-long-random-value}
+      ANUBIS_DATA_DIR: /data
+      ANUBIS_EXISTING_DATA_DIR: /data/nessus_existing
+      ANUBIS_RAW_ARCHIVE_DIR: /data/raw
+      ANUBIS_AUTO_CREATE_SCHEMA: "false"
+      ANUBIS_AUTO_SEED: ${ANUBIS_AUTO_SEED:-true}
+      ANUBIS_COOKIE_SECURE: ${ANUBIS_COOKIE_SECURE:-false}
+      ANUBIS_CORS_ORIGINS: ${ANUBIS_CORS_ORIGINS:-http://localhost:8000}
+      ANUBIS_SEED_ADMIN_PASSWORD: ${ANUBIS_SEED_ADMIN_PASSWORD:-}
+      ANUBIS_NESSUS_URL: ${ANUBIS_NESSUS_URL:-}
+      ANUBIS_NESSUS_ACCESS_KEY: ${ANUBIS_NESSUS_ACCESS_KEY:-}
+      ANUBIS_NESSUS_SECRET_KEY: ${ANUBIS_NESSUS_SECRET_KEY:-}
+      ANUBIS_NESSUS_VERIFY_TLS: ${ANUBIS_NESSUS_VERIFY_TLS:-true}
+      ANUBIS_NESSUS_POLL_INTERVAL_SECONDS: ${ANUBIS_NESSUS_POLL_INTERVAL_SECONDS:-2}
+      ANUBIS_NESSUS_EXPORT_TIMEOUT_SECONDS: ${ANUBIS_NESSUS_EXPORT_TIMEOUT_SECONDS:-600}
+      ANUBIS_SESSION_IDLE_MINUTES: ${ANUBIS_SESSION_IDLE_MINUTES:-30}
+      ANUBIS_SESSION_ABSOLUTE_HOURS: ${ANUBIS_SESSION_ABSOLUTE_HOURS:-8}
+      ANUBIS_LOGIN_MAX_FAILURES: ${ANUBIS_LOGIN_MAX_FAILURES:-5}
+      ANUBIS_LOGIN_LOCKOUT_MINUTES: ${ANUBIS_LOGIN_LOCKOUT_MINUTES:-15}
+    ports:
+      - "${ANUBIS_PORT:-8000}:8000"
+    volumes:
+      - anubis_data:/data
+
+volumes:
+  anubis_pgdata:
+  anubis_data:

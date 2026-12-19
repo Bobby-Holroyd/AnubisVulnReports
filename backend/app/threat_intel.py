@@ -288,13 +288,17 @@ def recompute_threat_flags(session: Session) -> int:
             })
     flagged = 0
     newest_actor_update = max((a.updated_at for a in actors), default=None)
-    as_of = newest_actor_update.date() if newest_actor_update else None
+    fallback_as_of = newest_actor_update.date() if newest_actor_update else None
     for vuln in session.scalars(select(Vulnerability)).all():
         details = cve_details.get(vuln.cve or "", [])
         vuln.threat_flag = bool(details)
-        vuln.threat_as_of = as_of
-        vuln.threat_details = details or None
+        # Preserve the watchlist as-of date written by apply_watchlist so
+        # unmatched CVEs can honestly say "not matched as of <date>". Newly
+        # seen vulnerabilities fall back to the actor sync date.
+        if vuln.threat_as_of is None:
+            vuln.threat_as_of = fallback_as_of
         if details:
             flagged += 1
+        vuln.threat_details = details or None
     session.flush()
     return flagged

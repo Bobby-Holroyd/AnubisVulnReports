@@ -14,9 +14,9 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import dataclass
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -30,7 +30,6 @@ from .models import (
     Finding,
     IngestionItem,
     IngestionRun,
-    RiskAcceptance,
     Scan,
     Vulnerability,
 )

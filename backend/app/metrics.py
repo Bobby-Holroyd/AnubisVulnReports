@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
 from typing import Iterable
 
-from sqlalchemy import and_, func, or_, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from .audit import write_audit
@@ -22,7 +22,6 @@ from .models import (
     Vulnerability,
 )
 from .utils import utcnow
-from .vpr import VPR_BANDS
 
 ALL_STATUSES = (STATUS_OPEN, STATUS_ACCEPTED, STATUS_RESOLVED)
 BAND_ORDER = ("Critical", "High", "Medium", "Low", "Unknown")

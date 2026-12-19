@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Anubis">
+  <rect width="64" height="64" rx="14" fill="#111827"/>
+  <path d="M18 46 L24 20 L32 30 L40 20 L46 46 L39 46 L36 34 L32 40 L28 34 L25 46 Z" fill="#f59e0b"/>
+  <circle cx="25" cy="38" r="2.3" fill="#111827"/>
+  <circle cx="39" cy="38" r="2.3" fill="#111827"/>
+</svg>
