@@ -1,0 +1,634 @@
+{
+  "description": "Synthetic Nessus v2 demo fixture for Anubis (Windows assets only).",
+  "generated_for": "Anubis PoC seed",
+  "scan_dates": [
+    "2026-09-01",
+    "2026-09-22",
+    "2026-10-16",
+    "2026-11-15"
+  ],
+  "files": [
+    "demo-scan-01-2026-09-01.nessus",
+    "demo-scan-02-2026-09-22.nessus",
+    "demo-scan-03-2026-10-16.nessus",
+    "demo-scan-04-2026-11-15.nessus"
+  ],
+  "counts_per_scan": [
+    {
+      "scan": 1,
+      "date": "2026-09-01",
+      "file": "demo-scan-01-2026-09-01.nessus",
+      "hosts": 120,
+      "report_items": 385
+    },
+    {
+      "scan": 2,
+      "date": "2026-09-22",
+      "file": "demo-scan-02-2026-09-22.nessus",
+      "hosts": 119,
+      "report_items": 377
+    },
+    {
+      "scan": 3,
+      "date": "2026-10-16",
+      "file": "demo-scan-03-2026-10-16.nessus",
+      "hosts": 120,
+      "report_items": 366
+    },
+    {
+      "scan": 4,
+      "date": "2026-11-15",
+      "file": "demo-scan-04-2026-11-15.nessus",
+      "hosts": 120,
+      "report_items": 366
+    }
+  ],
+  "assets": 120,
+  "scenarios": {
+    "resolved_with_acceptance_exclusion": {
+      "hostname": "compliancedevices-win11-24h2-02",
+      "department": "ComplianceDevices",
+      "cve": "CVE-2024-43451",
+      "first_seen_scan": 1,
+      "last_seen_scan": 1,
+      "resolved_by_scan": 2,
+      "first_seen_at": "2026-09-01T02:00:00Z",
+      "resolved_at": "2026-09-22T02:00:00Z",
+      "acceptance_excluded_days": 10,
+      "expected_mttr_days": 11
+    },
+    "skipped_host_not_resolved_by_skipped_scan": {
+      "hostname": "salesusedevices-win10-22h2-02",
+      "department": "SalesUseDevices",
+      "cve": "CVE-2024-38063",
+      "first_seen_scan": 1,
+      "host_skipped_in_scan": 2,
+      "resolved_by_scan": 3,
+      "first_seen_at": "2026-09-01T02:00:00Z",
+      "resolved_at": "2026-10-16T02:00:00Z",
+      "expected_mttr_days": 45
+    },
+    "resolved_then_reappeared": {
+      "hostname": "compliancedevices-win10-22h2-02",
+      "department": "ComplianceDevices",
+      "cve": "CVE-2024-49138",
+      "first_episode_first_seen_scan": 1,
+      "first_episode_resolved_scan": 2,
+      "second_episode_first_seen_scan": 3,
+      "second_episode_open": true,
+      "episode_count": 2,
+      "resolved_mttr_days": 21
+    },
+    "active_acceptance_targets": [
+      {
+        "hostname": "it-win11-23h2-02",
+        "department": "IT",
+        "cve": "CVE-2025-21298",
+        "present_in_all_scans": true
+      },
+      {
+        "hostname": "hr-win11-24h2-02",
+        "department": "HR",
+        "cve": "CVE-2024-49138",
+        "present_in_all_scans": true
+      },
+      {
+        "hostname": "salesusedevices-win11-25h2-01",
+        "department": "SalesUseDevices",
+        "cve": "CVE-2025-24054",
+        "present_in_all_scans": true
+      }
+    ],
+    "kev_only_not_watchlist": {
+      "cve": "CVE-2025-33053",
+      "note": "Listed in CISA KEV but not in the curated mortgage watchlist, so threat_flag must stay false."
+    },
+    "watchlist_matched_examples": [
+      "CVE-2019-0708",
+      "CVE-2020-1472",
+      "CVE-2021-44228"
+    ],
+    "patch_unknown_examples": [
+      "CVE-2021-44228"
+    ]
+  },
+  "host_cve_sets": {
+    "compliancedevices-srv-2019-01": [
+      "CVE-2024-38063",
+      "CVE-2025-21418"
+    ],
+    "compliancedevices-srv-2022-01": [
+      "CVE-2025-21418",
+      "CVE-2025-24054"
+    ],
+    "compliancedevices-srv-2025-01": [
+      "CVE-2025-24983",
+      "CVE-2025-33053"
+    ],
+    "compliancedevices-win10-21h2-01": [
+      "CVE-2021-44228",
+      "CVE-2024-49138"
+    ],
+    "compliancedevices-win10-22h2-01": [
+      "CVE-2025-21298",
+      "CVE-2025-21391"
+    ],
+    "compliancedevices-win10-22h2-02": [
+      "CVE-2024-49138"
+    ],
+    "compliancedevices-win11-23h2-01": [
+      "CVE-2021-44228",
+      "CVE-2024-49138",
+      "CVE-2025-21418"
+    ],
+    "compliancedevices-win11-23h2-02": [
+      "CVE-2025-21298",
+      "CVE-2025-21391"
+    ],
+    "compliancedevices-win11-23h2-03": [
+      "CVE-2025-21391",
+      "CVE-2025-29824"
+    ],
+    "compliancedevices-win11-23h2-04": [
+      "CVE-2024-38063",
+      "CVE-2025-21418",
+      "CVE-2025-29824"
+    ],
+    "compliancedevices-win11-23h2-05": [
+      "CVE-2025-21418",
+      "CVE-2025-24054"
+    ],
+    "compliancedevices-win11-24h2-01": [
+      "CVE-2025-24983",
+      "CVE-2025-33053"
+    ],
+    "compliancedevices-win11-24h2-02": [
+      "CVE-2024-43451"
+    ],
+    "compliancedevices-win11-24h2-03": [
+      "CVE-2025-24054",
+      "CVE-2025-29824"
+    ],
+    "compliancedevices-win11-24h2-04": [
+      "CVE-2019-0708",
+      "CVE-2025-21418",
+      "CVE-2025-33053"
+    ],
+    "compliancedevices-win11-24h2-05": [
+      "CVE-2019-0708",
+      "CVE-2024-49138"
+    ],
+    "compliancedevices-win11-25h2-01": [
+      "CVE-2020-1472",
+      "CVE-2025-24983"
+    ],
+    "compliancedevices-win11-25h2-02": [
+      "CVE-2020-1472",
+      "CVE-2021-44228"
+    ],
+    "compliancedevices-win11-25h2-03": [
+      "CVE-2024-38063",
+      "CVE-2025-21298",
+      "CVE-2025-21418"
+    ],
+    "compliancedevices-win11-25h2-04": [
+      "CVE-2024-43451",
+      "CVE-2025-21418",
+      "CVE-2025-26633"
+    ],
+    "entradevices-srv-2019-01": [
+      "CVE-2020-1472",
+      "CVE-2021-44228"
+    ],
+    "entradevices-srv-2022-01": [
+      "CVE-2024-38063",
+      "CVE-2025-21298"
+    ],
+    "entradevices-srv-2025-01": [
+      "CVE-2024-43451",
+      "CVE-2025-26633"
+    ],
+    "entradevices-win10-21h2-01": [
+      "CVE-2019-0708",
+      "CVE-2025-33053"
+    ],
+    "entradevices-win10-22h2-01": [
+      "CVE-2019-0708",
+      "CVE-2024-49138"
+    ],
+    "entradevices-win10-22h2-02": [
+      "CVE-2020-1472",
+      "CVE-2025-21418",
+      "CVE-2025-24983"
+    ],
+    "entradevices-win11-23h2-01": [
+      "CVE-2019-0708",
+      "CVE-2025-21418",
+      "CVE-2025-33053"
+    ],
+    "entradevices-win11-23h2-02": [
+      "CVE-2019-0708",
+      "CVE-2024-49138"
+    ],
+    "entradevices-win11-23h2-03": [
+      "CVE-2020-1472",
+      "CVE-2025-24983"
+    ],
+    "entradevices-win11-23h2-04": [
+      "CVE-2020-1472",
+      "CVE-2021-44228",
+      "CVE-2025-21298"
+    ],
+    "entradevices-win11-23h2-05": [
+      "CVE-2024-38063",
+      "CVE-2025-21298",
+      "CVE-2025-21418"
+    ],
+    "entradevices-win11-24h2-01": [
+      "CVE-2024-43451",
+      "CVE-2025-26633"
+    ],
+    "entradevices-win11-24h2-02": [
+      "CVE-2021-44228",
+      "CVE-2024-49138"
+    ],
+    "entradevices-win11-24h2-03": [
+      "CVE-2025-21298",
+      "CVE-2025-21391"
+    ],
+    "entradevices-win11-24h2-04": [
+      "CVE-2025-21391",
+      "CVE-2025-21418",
+      "CVE-2025-29824"
+    ],
+    "entradevices-win11-24h2-05": [
+      "CVE-2024-38063",
+      "CVE-2025-21418"
+    ],
+    "entradevices-win11-25h2-01": [
+      "CVE-2025-21418",
+      "CVE-2025-24054"
+    ],
+    "entradevices-win11-25h2-02": [
+      "CVE-2025-24983",
+      "CVE-2025-33053"
+    ],
+    "entradevices-win11-25h2-03": [
+      "CVE-2024-43451",
+      "CVE-2025-21418",
+      "CVE-2025-26633"
+    ],
+    "entradevices-win11-25h2-04": [
+      "CVE-2021-44228",
+      "CVE-2025-24054",
+      "CVE-2025-29824"
+    ],
+    "hr-srv-2019-01": [
+      "CVE-2024-43451",
+      "CVE-2025-26633"
+    ],
+    "hr-srv-2022-01": [
+      "CVE-2021-44228",
+      "CVE-2024-49138"
+    ],
+    "hr-srv-2025-01": [
+      "CVE-2025-21298",
+      "CVE-2025-21391"
+    ],
+    "hr-win10-21h2-01": [
+      "CVE-2020-1472",
+      "CVE-2025-24983"
+    ],
+    "hr-win10-22h2-01": [
+      "CVE-2020-1472",
+      "CVE-2021-44228"
+    ],
+    "hr-win10-22h2-02": [
+      "CVE-2024-38063",
+      "CVE-2025-21298",
+      "CVE-2025-21418"
+    ],
+    "hr-win11-23h2-01": [
+      "CVE-2020-1472",
+      "CVE-2025-21418",
+      "CVE-2025-24983"
+    ],
+    "hr-win11-23h2-02": [
+      "CVE-2020-1472",
+      "CVE-2021-44228"
+    ],
+    "hr-win11-23h2-03": [
+      "CVE-2024-38063",
+      "CVE-2025-21298"
+    ],
+    "hr-win11-23h2-04": [
+      "CVE-2024-43451",
+      "CVE-2025-21418",
+      "CVE-2025-26633"
+    ],
+    "hr-win11-23h2-05": [
+      "CVE-2021-44228",
+      "CVE-2024-49138",
+      "CVE-2025-21418"
+    ],
+    "hr-win11-24h2-01": [
+      "CVE-2025-21298",
+      "CVE-2025-21391"
+    ],
+    "hr-win11-24h2-02": [
+      "CVE-2024-49138",
+      "CVE-2025-21391",
+      "CVE-2025-29824"
+    ],
+    "hr-win11-24h2-03": [
+      "CVE-2024-38063",
+      "CVE-2025-21418"
+    ],
+    "hr-win11-24h2-04": [
+      "CVE-2025-21418",
+      "CVE-2025-24054"
+    ],
+    "hr-win11-24h2-05": [
+      "CVE-2025-24983",
+      "CVE-2025-33053"
+    ],
+    "hr-win11-25h2-01": [
+      "CVE-2024-43451",
+      "CVE-2025-26633"
+    ],
+    "hr-win11-25h2-02": [
+      "CVE-2025-24054",
+      "CVE-2025-29824"
+    ],
+    "hr-win11-25h2-03": [
+      "CVE-2019-0708",
+      "CVE-2025-21418",
+      "CVE-2025-33053"
+    ],
+    "hr-win11-25h2-04": [
+      "CVE-2019-0708",
+      "CVE-2024-43451",
+      "CVE-2024-49138"
+    ],
+    "it-srv-2019-01": [
+      "CVE-2025-21298",
+      "CVE-2025-21391"
+    ],
+    "it-srv-2022-01": [
+      "CVE-2025-21391",
+      "CVE-2025-29824"
+    ],
+    "it-srv-2025-01": [
+      "CVE-2024-38063",
+      "CVE-2025-21418"
+    ],
+    "it-win10-21h2-01": [
+      "CVE-2024-38063",
+      "CVE-2025-21298"
+    ],
+    "it-win10-22h2-01": [
+      "CVE-2024-43451",
+      "CVE-2025-26633"
+    ],
+    "it-win10-22h2-02": [
+      "CVE-2021-44228",
+      "CVE-2024-49138",
+      "CVE-2025-21418"
+    ],
+    "it-win11-23h2-01": [
+      "CVE-2024-38063",
+      "CVE-2025-21298",
+      "CVE-2025-21418"
+    ],
+    "it-win11-23h2-02": [
+      "CVE-2024-43451",
+      "CVE-2025-21298",
+      "CVE-2025-26633"
+    ],
+    "it-win11-23h2-03": [
+      "CVE-2021-44228",
+      "CVE-2024-49138"
+    ],
+    "it-win11-23h2-04": [
+      "CVE-2025-21298",
+      "CVE-2025-21391",
+      "CVE-2025-24983"
+    ],
+    "it-win11-23h2-05": [
+      "CVE-2025-21391",
+      "CVE-2025-21418",
+      "CVE-2025-29824"
+    ],
+    "it-win11-24h2-01": [
+      "CVE-2024-38063",
+      "CVE-2025-21418"
+    ],
+    "it-win11-24h2-02": [
+      "CVE-2025-21418",
+      "CVE-2025-24054"
+    ],
+    "it-win11-24h2-03": [
+      "CVE-2025-24983",
+      "CVE-2025-33053"
+    ],
+    "it-win11-24h2-04": [
+      "CVE-2024-43451",
+      "CVE-2025-21418",
+      "CVE-2025-26633"
+    ],
+    "it-win11-24h2-05": [
+      "CVE-2025-24054",
+      "CVE-2025-29824"
+    ],
+    "it-win11-25h2-01": [
+      "CVE-2019-0708",
+      "CVE-2025-33053"
+    ],
+    "it-win11-25h2-02": [
+      "CVE-2019-0708",
+      "CVE-2024-49138"
+    ],
+    "it-win11-25h2-03": [
+      "CVE-2020-1472",
+      "CVE-2025-21418",
+      "CVE-2025-24983"
+    ],
+    "it-win11-25h2-04": [
+      "CVE-2020-1472",
+      "CVE-2021-44228",
+      "CVE-2025-21298"
+    ],
+    "powerbi-srv-2019-01": [
+      "CVE-2025-24054",
+      "CVE-2025-29824"
+    ],
+    "powerbi-srv-2022-01": [
+      "CVE-2019-0708",
+      "CVE-2025-33053"
+    ],
+    "powerbi-srv-2025-01": [
+      "CVE-2019-0708",
+      "CVE-2024-49138"
+    ],
+    "powerbi-win10-21h2-01": [
+      "CVE-2025-21418",
+      "CVE-2025-24054"
+    ],
+    "powerbi-win10-22h2-01": [
+      "CVE-2025-24983",
+      "CVE-2025-33053"
+    ],
+    "powerbi-win10-22h2-02": [
+      "CVE-2024-43451",
+      "CVE-2025-21418",
+      "CVE-2025-26633"
+    ],
+    "powerbi-win11-23h2-01": [
+      "CVE-2025-21418",
+      "CVE-2025-24054"
+    ],
+    "powerbi-win11-23h2-02": [
+      "CVE-2025-24983",
+      "CVE-2025-33053"
+    ],
+    "powerbi-win11-23h2-03": [
+      "CVE-2024-43451",
+      "CVE-2025-26633"
+    ],
+    "powerbi-win11-23h2-04": [
+      "CVE-2021-44228",
+      "CVE-2025-24054",
+      "CVE-2025-29824"
+    ],
+    "powerbi-win11-23h2-05": [
+      "CVE-2019-0708",
+      "CVE-2025-21418",
+      "CVE-2025-33053"
+    ],
+    "powerbi-win11-24h2-01": [
+      "CVE-2019-0708",
+      "CVE-2024-49138"
+    ],
+    "powerbi-win11-24h2-02": [
+      "CVE-2020-1472",
+      "CVE-2025-24983"
+    ],
+    "powerbi-win11-24h2-03": [
+      "CVE-2020-1472",
+      "CVE-2021-44228"
+    ],
+    "powerbi-win11-24h2-04": [
+      "CVE-2024-38063",
+      "CVE-2025-21298",
+      "CVE-2025-21418"
+    ],
+    "powerbi-win11-24h2-05": [
+      "CVE-2024-43451",
+      "CVE-2025-26633"
+    ],
+    "powerbi-win11-25h2-01": [
+      "CVE-2021-44228",
+      "CVE-2024-49138"
+    ],
+    "powerbi-win11-25h2-02": [
+      "CVE-2025-21298",
+      "CVE-2025-21391"
+    ],
+    "powerbi-win11-25h2-03": [
+      "CVE-2025-21391",
+      "CVE-2025-21418",
+      "CVE-2025-29824"
+    ],
+    "powerbi-win11-25h2-04": [
+      "CVE-2024-38063",
+      "CVE-2025-21418",
+      "CVE-2025-29824"
+    ],
+    "salesusedevices-srv-2019-01": [
+      "CVE-2025-24983",
+      "CVE-2025-33053"
+    ],
+    "salesusedevices-srv-2022-01": [
+      "CVE-2024-43451",
+      "CVE-2025-26633"
+    ],
+    "salesusedevices-srv-2025-01": [
+      "CVE-2025-24054",
+      "CVE-2025-29824"
+    ],
+    "salesusedevices-win10-21h2-01": [
+      "CVE-2025-21391",
+      "CVE-2025-29824"
+    ],
+    "salesusedevices-win10-22h2-01": [
+      "CVE-2024-38063",
+      "CVE-2025-21418"
+    ],
+    "salesusedevices-win10-22h2-02": [
+      "CVE-2024-38063"
+    ],
+    "salesusedevices-win11-23h2-01": [
+      "CVE-2025-21391",
+      "CVE-2025-21418",
+      "CVE-2025-29824"
+    ],
+    "salesusedevices-win11-23h2-02": [
+      "CVE-2024-38063",
+      "CVE-2025-21418"
+    ],
+    "salesusedevices-win11-23h2-03": [
+      "CVE-2025-21418",
+      "CVE-2025-24054"
+    ],
+    "salesusedevices-win11-23h2-04": [
+      "CVE-2019-0708",
+      "CVE-2025-24983",
+      "CVE-2025-33053"
+    ],
+    "salesusedevices-win11-23h2-05": [
+      "CVE-2024-43451",
+      "CVE-2025-21418",
+      "CVE-2025-26633"
+    ],
+    "salesusedevices-win11-24h2-01": [
+      "CVE-2025-24054",
+      "CVE-2025-29824"
+    ],
+    "salesusedevices-win11-24h2-02": [
+      "CVE-2019-0708",
+      "CVE-2025-33053"
+    ],
+    "salesusedevices-win11-24h2-03": [
+      "CVE-2019-0708",
+      "CVE-2024-49138"
+    ],
+    "salesusedevices-win11-24h2-04": [
+      "CVE-2020-1472",
+      "CVE-2025-21418",
+      "CVE-2025-24983"
+    ],
+    "salesusedevices-win11-24h2-05": [
+      "CVE-2020-1472",
+      "CVE-2021-44228"
+    ],
+    "salesusedevices-win11-25h2-01": [
+      "CVE-2024-38063",
+      "CVE-2025-21298",
+      "CVE-2025-24054"
+    ],
+    "salesusedevices-win11-25h2-02": [
+      "CVE-2024-43451",
+      "CVE-2025-26633"
+    ],
+    "salesusedevices-win11-25h2-03": [
+      "CVE-2021-44228",
+      "CVE-2024-49138",
+      "CVE-2025-21418"
+    ],
+    "salesusedevices-win11-25h2-04": [
+      "CVE-2025-21298",
+      "CVE-2025-21391",
+      "CVE-2025-24983"
+    ]
+  }
+}

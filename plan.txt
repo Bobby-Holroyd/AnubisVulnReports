@@ -1,0 +1,190 @@
+# Anubis — Implementation Plan
+
+Anubis is a Nessus report ingestion, consolidation, risk-enrichment, and role-scoped reporting platform. It downloads Nessus reports for chosen dates (or uses existing data), consolidates them into one dataset, stores them in PostgreSQL, categorises vulnerabilities and assets, and exposes a filterable dashboard with CSV export, logging, and light/dark mode.
+
+## 1. Urgent first action
+
+`./idea` contains plaintext Nessus credentials. Before any build work:
+
+- Rotate that Nessus account password immediately and revoke existing active sessions/tokens for it.
+- Remove the credentials from `./idea`; if the file has ever been committed to version control, purge it from history.
+- Treat the old credentials as compromised and do not reuse them in Anubis.
+
+## 2. Locked decisions (PoC)
+
+| Area | Decision |
+|---|---|
+| Technology / hosting | PostgreSQL, Python API, React frontend, containerised deployment. |
+| Authentication | Local accounts only. Argon2id password hashes, secure session cookies, lockout and rate limiting. No SSO for the PoC. |
+| Asset inventory | Central inventory remains the production source of truth. PoC uses a seeded inventory of **120 Windows assets, 20 per department**, loaded through the same import pathway a real inventory feed will use. |
+| Threat intelligence | Use an **Anubis Mortgage Threat Watchlist**: a curated, versioned list of threat actors/campaigns publicly reported to target mortgage brokers or mortgage lending, mapped to CVEs with citations. CISA KEV is tracked separately as "known exploited in the wild". A CVE gets the mortgage-broker threat flag only when it matches the curated watchlist; KEV alone never sets that flag. Watchlist matches show actor, source URL(s), publication date, confidence, and "as of" date. The initial seed contains at least 3 sourced actors/campaigns and at least 5 cited CVE mappings; every mapping has a public source and retrieval date. KEV refreshes daily; the curated watchlist is reviewed at least every 30 days. |
+| Patch availability | Check **vendor advisories**. The first adapter uses the Microsoft Security Update Guide (MSRC CVRF API) for Windows/Microsoft CVEs. Status is `available`, `not_yet_available`, or `unknown`, with KB/fixed build, advisory ID or URL, and `checked_at` where known. Absence from an advisory source is `unknown`, never "no patch". Additional vendor adapters can be added behind the same interface. |
+| VPR bands | Decimal boundaries confirmed: **0.0–3.9 Low, 4.0–6.9 Medium, 7.0–8.9 High, 9.0–10.0 Critical**. CVSS is stored with version and shown alongside VPR. |
+| MTTR | Remediation is confirmed only by a **subsequent completed scan** covering that asset where the finding is absent. A skipped or failed host scan never proves remediation. Mean and median days are reported. |
+| Accepted risk | Accepted findings are marked `accepted` with owner, reason, accepted-by, and expiry date. While accepted they remain visible in inventory with an Accepted badge but are **removed from open backlog, MTTR, and remediation metric reporting**. Acceptance does not count as remediation. |
+
+### PoC defaults chosen to make the plan executable
+
+- **Department tags:** `dept:IT`, `dept:PowerBI`, `dept:HR`, `dept:SalesUseDevices`, `dept:EntraDevices`, `dept:ComplianceDevices`.
+- **Environment tags:** `env:Production`, `env:Staging`, `env:Development`.
+- **Tag visibility rule:** a non-admin user sees an asset only when the user account and the asset share at least one exact tag; multiple tags on a user are combined as OR; an account with no tags sees zero assets; the Admin role sees all assets. Default deny.
+- **Seeded OS mix per department (20 assets × 6 departments = 120):**
+  - 14 Windows 11: 23H2 ×5, 24H2 ×5, 25H2 ×4
+  - 3 Windows 10: 21H2 ×1, 22H2 ×2
+  - 3 Windows Server: 2019 ×1, 2022 ×1, 2025 ×1
+  - Totals: 84 Windows 11 (70%), 18 Windows 10 (15%), 18 Windows Server (15%), across 8 distinct Windows versions.
+- **Seeded environment split per department:** 12 Production, 5 Staging, 3 Development (totals: 72 / 30 / 18). Every asset has exactly one department tag and one environment tag.
+- **Seeded local accounts:**
+  - 1 Admin — expected visible assets: 120.
+  - 6 department users, each tagged `dept:<Department>` — each expected to see exactly 20 assets.
+  - 1 user tagged `env:Production` — expected to see exactly 72 assets.
+  - 1 user tagged `dept:HR` + `env:Staging` — expected to see 45 unique assets (20 HR + 25 Staging assets outside HR).
+  - 1 untagged active user — expected to see 0 assets.
+  - 1 disabled user — login rejected.
+- **Seeded scan-history fixture:** at least three completed scans across at least 60 days containing findings that are resolved by a later complete scan, still open, accepted, on a host skipped by a later scan, and resolved-then-reappeared.
+
+## 3. Delivery flow
+
+```text
+Nessus API ──► Raw report archive ──► Consolidation / normalisation ──► PostgreSQL
+                                                                          │
+                         ┌────────────────────────────────────────────────┤
+                         ▼                            ▼                   ▼
+                 Asset classification         Risk enrichment     Local accounts + tags
+                 (department, environment)   (VPR/CVSS, patch,   (RBAC, audit log)
+                                              threat actors)
+                         └────────────────────────────┬───────────────────┘
+                                                      ▼
+                                    Anubis dashboard + filters + CSV export
+                                                      │
+                                    MTTR metrics · accepted risk · light/dark
+
+Cross-cutting: secrets, logging, tests, backups, monitoring.
+```
+
+**Critical path:** M0 → M1 → M2 → M3 → (M4 + M5 + M6 in parallel) → M7 → M8.
+
+## 4. Milestones and measurable exit criteria
+
+### M0 — Discovery and security reset
+
+**Outcome:** Agreed data definitions, data sources, owners, seed specification, and exposed credentials removed.
+
+- Old Nessus credentials are revoked; a login attempt with the old credential fails.
+- Definitions document is signed off and contains the locked decisions above, tag semantics, acceptance-risk fields, the completed-scan definition, and the PoC seed specification.
+- Access is verified for the Nessus API, Microsoft Security Update Guide, and CISA KEV feed.
+- Initial Anubis Mortgage Threat Watchlist draft contains at least 3 sourced actor/campaign profiles and at least 5 CVE mappings, each with public source URL and retrieval date.
+- Scale is recorded: number of hosts, scans, and findings expected in the PoC and production so performance targets are meaningful.
+- Source register lists the owner and access method for Nessus, central inventory, threat intel, and patch data.
+
+### M1 — Anubis foundation and secure configuration
+
+**Outcome:** A runnable, testable baseline named Anubis with no secrets in source control.
+
+- Repository, packages, containers, database, UI, and operations docs use the name **Anubis** consistently.
+- A fresh clone reaches a running Anubis application with one documented command in under 30 minutes.
+- CI runs linting, tests, and a secret scanner on every change.
+- Database migrations work from an empty database and roll back cleanly.
+- Nessus credentials load only from environment variables or a secret manager; repository secret scan reports zero findings.
+- Structured logs include timestamp, level, correlation ID, and no passwords or tokens.
+- Seeded PoC users are created by a bootstrap command with generated one-time passwords or locally supplied secrets; no shared default password is stored in source.
+
+### M2 — Nessus ingestion
+
+**Outcome:** A user can enter a date/date range or choose existing data, run an Anubis report, and reliably download the matching Nessus reports.
+
+- Running a date or date range accounts for **100%** of in-scope scans: imported, skipped, or failed, with each failure visible and retryable.
+- Re-running the same date produces **zero duplicate findings**.
+- The "use existing data" path works without calling the Nessus API.
+- Every raw report is archived with a checksum and linked to its ingestion run.
+- Proposed performance target: 50,000 findings ingested in under 10 minutes.
+
+### M3 — Consolidation and SQL persistence
+
+**Outcome:** All reports for an Anubis run become one de-duplicated, queryable dataset in PostgreSQL.
+
+- Consolidated finding count reconciles exactly with raw reports; discrepancies are listed in a reconciliation report.
+- Hosts are merged consistently, and each finding has a deterministic identity across scans.
+- Required fields for host, vulnerability, scan date, VPR, and CVSS are present or explicitly marked unknown.
+- Re-importing the same report changes no row counts.
+- Finding episodes and status history are persisted so MTTR, resolution, reopening, and accepted-risk periods are auditable.
+- Database constraints prevent duplicates, and the main dashboard queries meet the M7 latency target at expected scale.
+- One consolidated report artifact is produced per run.
+
+### M4 — Department and environment classification
+
+**Outcome:** Every server/client asset belongs to exactly one department and carries its environment tag; the PoC is loaded from the seeded central-inventory dataset.
+
+- Importing the seed yields exactly **120 assets, 20 per department**, with the agreed OS mix (84 Windows 11 / 18 Windows 10 / 18 Windows Server) and environment split (72 Production / 30 Staging / 18 Development).
+- **100%** of in-scope assets have one department value from the six agreed names and exactly one environment tag.
+- Any future unclassified asset appears in a visible exception queue; the import is idempotent and re-import creates no duplicates.
+- Rule-based classification is covered by a test matrix; manual overrides are permitted, audited, and take precedence predictably.
+- Each asset stores its classification source and last-updated time, and the central-inventory import path can replace the PoC seed without schema changes.
+
+### M5 — Vulnerability risk enrichment
+
+**Outcome:** Every finding shows VPR band, CVSS, vendor patch-availability status, and mortgage-broker threat-actor flag with provenance.
+
+- Boundary tests pass for the confirmed VPR rule: **0.0–3.9 Low, 4.0–6.9 Medium, 7.0–8.9 High, 9.0–10.0 Critical**; fixtures include 0.0, 3.9, 4.0, 6.9, 7.0, 8.9, 9.0, and 10.0.
+- CVSS is stored with its version and displayed alongside VPR; **100%** of findings have a VPR band or an explicit "unknown" status.
+- **Patch availability:** 100% of Microsoft CVEs in the seed dataset have a stored status and `checked_at`; every status other than `unknown` includes a vendor advisory reference/KB; a manual spot-check of 10 seeded CVEs against Microsoft advisories matches 100%; absence of an advisory is labeled `unknown`, never "no patch".
+- **Threat intelligence:** Anubis Mortgage Threat Watchlist has versioned records with citations; seeded known mortgage-broker actor/CVE cases match 100%; KEV-only CVEs do not receive the mortgage-broker flag; unmatched CVEs show "not matched in watchlist as of <date>", never an unqualified "safe"; every flag displays actor, source URL(s), and `as of` date.
+- Dashboard and CSV expose provenance for both flags.
+
+### M6 — Anubis local accounts, RBAC, and audit logging
+
+**Outcome:** Local accounts log in and see only assets matching the tags on their account.
+
+- Local accounts use Argon2id password hashes; sessions expire after 30 minutes idle and 8 hours absolute; logout invalidates the session; 5 failed logins in 15 minutes lock the account for 15 minutes (configurable defaults).
+- Access-matrix tests pass with the seeded users: Admin sees 120 assets; each `dept:<X>` user sees exactly 20; `env:Production` sees exactly 72; `dept:HR` + `env:Staging` sees exactly 45 unique assets; untagged active user sees 0; disabled user cannot log in.
+- Scope is enforced identically in the UI, API, direct object URLs, and CSV export; unauthorised requests receive 403/404 with no data leakage; filters cannot widen tag scope.
+- Tag changes take effect on the next request and are audited.
+- Every login, failed login, lockout, logout, export, tag change, user change, and accepted-risk change is written to an append-only audit log without credentials or session secrets.
+
+### M7 — Anubis dashboard, filters, CSV, theme, and MTTR
+
+**Outcome:** Users can investigate, filter, export, and track remediation performance, including accepted-risk handling.
+
+- Dashboard supports filters for date, department, environment, VPR band, CVSS range, patch-availability status, mortgage-broker threat flag, host, and finding status.
+- Filtered totals in the UI match database counts; combined filters work with expected AND behaviour; filtered views stay within the signed-in user's tag scope.
+- CSV export contains exactly the rows and columns matching active filters, is safe against spreadsheet formula injection, and is recorded in the audit log.
+- **MTTR:** a finding is resolved only by the first subsequent completed scan covering that asset where it is absent; a host skipped or failed in a later scan never resolves; reappearance creates a new episode; seeded history produces the exact expected mean and median days.
+- **Accepted risk:** authorised users can mark a finding accepted with required reason, owner, and expiry; accepted findings remain visible with an Accepted badge but are excluded from open backlog, MTTR, and remediation metrics while active; expiry or revocation returns the finding to the open population; the acceptance period is not counted toward remediation time; all transitions are audited and covered by seeded tests.
+- Patch availability and mortgage-broker threat flags are visible, filterable, and displayed with provenance.
+- Light and dark modes work on every Anubis screen, persist across sessions, and meet WCAG AA contrast (4.5:1 normal text).
+- Proposed targets: dashboard queries at P95 under 2 seconds; 100,000-row CSV export under 30 seconds.
+
+### M8 — Hardening, UAT, and rollout
+
+**Outcome:** Anubis is production-ready and validated by real users.
+
+- Backup restore drill completes within agreed RPO/RTO.
+- Dependency and container scans have no unresolved critical/high findings, or each has an owner and accepted-risk record.
+- Representative users from every department complete UAT on real data in Anubis and sign off, including RBAC, accepted-risk workflow, threat flags, and CSV exports.
+- PoC end-to-end acceptance passes from an empty database: seed import, ingestion (or existing-data import), consolidation, classification, enrichment, local login, scoped dashboard, filtered CSV, and MTTR output.
+- A pilot reporting cycle reconciles Anubis dashboard totals with the existing manual process.
+- Runbook covers credential rotation, failed ingestion recovery, local user/tag administration, accepted-risk management, and backup restore.
+- Baseline metrics are recorded and tracked in Anubis: ingestion success rate, asset classification coverage, findings by VPR band, threat-flag coverage, patch-availability coverage, and MTTR by department.
+
+## 5. Idea-to-milestone traceability
+
+| Idea requirement | Milestone |
+|---|---|
+| Encrypted/secure credentials | M0, M1 |
+| Input date or use existing data | M2 |
+| Select/run report; download via Nessus API | M2 |
+| Consolidate reports into one | M3 |
+| Store and categorise in SQL | M3, M4, M5 |
+| Six department categories; 20 PoC devices each | M4 |
+| Server environment tags; user tags and local-account RBAC | M6 |
+| VPR bands plus CVSS | M5 |
+| Patch availability from vendor advisories | M5 |
+| Threat actors targeting mortgage brokers | M5 |
+| Dashboard, filters, filtered CSV print | M7 |
+| MTTR confirmed by subsequent completed scan | M7 |
+| Accepted risks marked and removed from metric reporting | M7 |
+| Logger and audit log | M1, M6 |
+| Light and dark mode | M7 |
+| Application name **Anubis** | M1 onward, all UI, docs, and operations |
+
+All seven decisions are resolved for the PoC. Work starts with M0: rotate the exposed credentials, confirm Nessus/MSRC/CISA access, and compile the sourced threat watchlist seed.

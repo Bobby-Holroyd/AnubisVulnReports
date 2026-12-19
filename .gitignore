@@ -1,0 +1,38 @@
+# Secrets and local-only files
+.env
+.env.*
+!.env.example
+idea
+seed_credentials*
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime data / databases
+*.db
+*.sqlite3
+backend/var/
+data/raw/*
+!data/raw/.gitkeep
+seed_credentials.txt
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/

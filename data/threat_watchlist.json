@@ -1,0 +1,156 @@
+{
+  "version": "2026.12.18-poc1",
+  "updated_at": "2026-12-18",
+  "retrieved_at": "2026-12-18",
+  "next_review_due": "2027-01-17",
+  "sector": "Mortgage brokers and mortgage lending",
+  "description": "Curated Anubis Mortgage Threat Watchlist. A CVE is flagged only when it maps to a listed actor/campaign through a cited public source. CISA KEV is tracked separately and never sets this flag by itself. Review at least every 30 days.",
+  "actors": [
+    {
+      "key": "interlock",
+      "name": "Interlock",
+      "actor_type": "ransomware",
+      "confidence": "high",
+      "aliases": ["Interlock ransomware group"],
+      "summary": "Ransomware operation publicly reported to have claimed data from mortgage lender NFM Lending in September 2026. Public reporting attributes exploitation of CVE-2026-20131 in Cisco Secure Firewall Management Center to Interlock activity.",
+      "targeting_evidence": [
+        {
+          "title": "Ransomware gang claims big hack at NFM Lending",
+          "source_name": "National Mortgage News",
+          "source_url": "https://www.nationalmortgagenews.com/news/ransomware-gang-claims-big-hack-at-nfm-lending",
+          "published_date": "2026-09-24",
+          "retrieved_at": "2026-12-18",
+          "excerpt": "Interlock group allegedly seized over 2 terabytes of data from NFM Lending, including its Encompass data, employee files and other internal information."
+        },
+        {
+          "title": "Interlock ransomware claim triggers lawsuit against NFM Lending",
+          "source_name": "HousingWire",
+          "source_url": "https://www.housingwire.com/articles/nfm-lending-interlock-breach/",
+          "published_date": "2026-09-24",
+          "retrieved_at": "2026-12-18",
+          "excerpt": "Interlock claims it stole 2.5 terabytes of data from NFM Lending as a proposed Maryland class action alleges SSNs and records were exposed."
+        },
+        {
+          "title": "#StopRansomware: Interlock",
+          "source_name": "CISA (AA25-203a)",
+          "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-203a",
+          "published_date": "2025-07-22",
+          "retrieved_at": "2026-12-18",
+          "excerpt": "CISA advisory profile of Interlock ransomware tactics, techniques and procedures."
+        }
+      ],
+      "cve_mappings": [
+        {
+          "cve": "CVE-2026-20131",
+          "title": "Interlock ransomware campaign exploiting CVE-2026-20131 in Cisco Secure Firewall Management Center",
+          "source_name": "Amazon Web Services Security Blog",
+          "source_url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-teams-identify-interlock-ransomware-campaign-targeting-enterprise-firewalls/",
+          "published_date": "2026-03-18",
+          "retrieved_at": "2026-12-18",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "key": "braincipher",
+      "name": "BrainCipher",
+      "actor_type": "ransomware",
+      "confidence": "medium",
+      "aliases": ["Brain Cipher"],
+      "summary": "Ransomware group publicly accused of exfiltrating more than 10,300 documents from mortgage lender Gold Star Mortgage. The report attributes the claim to BrainCipher and does not identify a specific exploited CVE, so no CVE mapping is asserted.",
+      "targeting_evidence": [
+        {
+          "title": "Gold Star Mortgage faces lawsuit after alleged ransomware attack",
+          "source_name": "National Mortgage News",
+          "source_url": "https://www.nationalmortgagenews.com/news/gold-star-mortgage-faces-lawsuit-after-alleged-ransomware-attack",
+          "published_date": "2026-09-28",
+          "retrieved_at": "2026-12-18",
+          "excerpt": "BrainCipher says it exfiltrated over 10,300 documents from Gold Star Mortgage, according to screenshots of the group's post shared by cybersecurity blogs."
+        }
+      ],
+      "cve_mappings": []
+    },
+    {
+      "key": "lockbit",
+      "name": "LockBit",
+      "actor_type": "ransomware",
+      "confidence": "high",
+      "aliases": ["LockBit 3.0", "LockBit 2.0", "LockBitSupp"],
+      "summary": "Ransomware-as-a-service operation whose affiliates have been documented exploiting a range of internet-facing and Windows vulnerabilities. Public reporting also associates LockBit with a ransomware attack disclosed by mortgage lender Planet Home Lending in January 2024.",
+      "targeting_evidence": [
+        {
+          "title": "Planet Home Lending Discloses Ransomware Attack",
+          "source_name": "National Mortgage Professional (Google News index record)",
+          "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQVXk3c2dJamltYkxWZl9JSXk5OTVmUkpmNXQwVlZtZE1Vem80dnpISVVMZVo3RzRnRWhKNDZTYnNmVzdWZmJNVUJMUFd4QkIzTmk1VHBBTXdxOGxwMk5ubnFDd0g0UDF0WS1tbjQzRDluYVVPRC1OR19MalE0Q0w4b1NtVGVGc2F3NmxWS0w2M3NFNkNLeGtHdA?oc=5",
+          "published_date": "2024-01-31",
+          "retrieved_at": "2026-12-18",
+          "excerpt": "National Mortgage Professional reported that Planet Home Lending disclosed a ransomware attack; the article is indexed by Google News (publisher site blocked automated retrieval on 2026-12-18)."
+        },
+        {
+          "title": "Understanding Ransomware Threat Actors: LockBit",
+          "source_name": "CISA (AA23-165a)",
+          "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-165a",
+          "published_date": "2023-06-14",
+          "retrieved_at": "2026-12-18",
+          "excerpt": "CISA advisory documents LockBit affiliates exploiting numerous older and newer CVEs."
+        }
+      ],
+      "cve_mappings": [
+        {
+          "cve": "CVE-2018-13379",
+          "title": "LockBit affiliates documented exploiting Fortinet FortiOS SSL VPN path traversal",
+          "source_name": "CISA (AA23-165a)",
+          "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-165a",
+          "published_date": "2023-06-14",
+          "retrieved_at": "2026-12-18",
+          "confidence": "high"
+        },
+        {
+          "cve": "CVE-2019-0708",
+          "title": "LockBit affiliates documented exploiting Microsoft Remote Desktop Services RCE (BlueKeep)",
+          "source_name": "CISA (AA23-165a)",
+          "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-165a",
+          "published_date": "2023-06-14",
+          "retrieved_at": "2026-12-18",
+          "confidence": "high"
+        },
+        {
+          "cve": "CVE-2020-1472",
+          "title": "LockBit affiliates documented exploiting Microsoft Netlogon privilege escalation (Zerologon)",
+          "source_name": "CISA (AA23-165a)",
+          "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-165a",
+          "published_date": "2023-06-14",
+          "retrieved_at": "2026-12-18",
+          "confidence": "high"
+        },
+        {
+          "cve": "CVE-2021-44228",
+          "title": "LockBit affiliates documented exploiting Apache Log4j2 remote code execution",
+          "source_name": "CISA (AA23-165a)",
+          "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-165a",
+          "published_date": "2023-06-14",
+          "retrieved_at": "2026-12-18",
+          "confidence": "high"
+        },
+        {
+          "cve": "CVE-2023-27350",
+          "title": "LockBit affiliates documented exploiting PaperCut MF/NG improper access control",
+          "source_name": "CISA (AA23-165a)",
+          "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-165a",
+          "published_date": "2023-06-14",
+          "retrieved_at": "2026-12-18",
+          "confidence": "high"
+        },
+        {
+          "cve": "CVE-2023-4966",
+          "title": "LockBit 3.0 affiliates exploiting Citrix NetScaler ADC/Gateway CVE-2023-4966 (Citrix Bleed)",
+          "source_name": "CISA (AA23-325a)",
+          "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-325a",
+          "published_date": "2023-11-21",
+          "retrieved_at": "2026-12-18",
+          "confidence": "high"
+        }
+      ]
+    }
+  ]
+}
